@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jämförpriset</title>
+  <meta name="description" content="Matte för åk 8: andel, del och helhet, procent som decimaltal och bråk, förändringsfaktor, jämförpris (kr/kg, kr/l, kr/st) och hastighet – med levande modeller och uppgifter som klättrar i nivå.">
+  <!-- The revision: raise both with every change that goes live; the start screen shows them (core.js, app.js) -->
+  <meta name="skolappar:version" content="1">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <meta name="theme-color" content="#235a73">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Jämförpriset</h1>
+      <p class="lead">Räkna med procent som i vardagen: vilken förpackning är billigast per kilo, vad kostade jackan före rean, och hur långt hinner bussen på 45 minuter?</p>
+      <div class="stations">
+        <button class="station" data-go="andel" type="button"><span class="emoji" aria-hidden="true">◔</span><b>Andel, del och helhet</b><small>stapeln och triangeln – vad är okänt?</small><em class="reach" id="reach-andel"></em><i id="star-andel"></i></button>
+        <button class="station" data-go="former" type="button"><span class="emoji" aria-hidden="true">%</span><b>Procent i vardagen</b><small>procent, decimaltal och bråk</small><em class="reach" id="reach-former"></em><i id="star-former"></i></button>
+        <button class="station" data-go="faktor" type="button"><span class="emoji" aria-hidden="true">×</span><b>Förändringsfaktor</b><small>nya och gamla priser – framåt och baklänges</small><em class="reach" id="reach-faktor"></em><i id="star-faktor"></i></button>
+        <button class="station" data-go="jamfor" type="button"><span class="emoji" aria-hidden="true">🛒</span><b>Jämförpriset</b><small>kr/kg, kr/l och kr/st på hyllan</small><em class="reach" id="reach-jamfor"></em><i id="star-jamfor"></i></button>
+        <button class="station" data-go="fart" type="button"><span class="emoji" aria-hidden="true">🚌</span><b>Hastighet</b><small>sträcka, tid och fart – km/h och m/s</small><em class="reach" id="reach-fart"></em><i id="star-fart"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">★</span><b>Blandad utmaning</b><small>åtta uppgifter från alla stationer</small><em class="reach" id="reach-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <p class="facts">Åk 7–9 (passar åk 8), matematik. En station tar ungefär fem minuter.</p>
+      <!-- For the adult (guide section startskarm): always in this order -->
+      <details class="adult" open>
+        <summary>För dig som är vuxen</summary>
+        <p><b>Lgr22, matematik åk 7–9:</b></p>
+        <ul class="lgr">
+          <li><b>MA.7-9.5.3</b> ”Procent och förändringsfaktor för att uttrycka förändring samt beräkningar med procent i vardagliga situationer och inom olika ämnesområden.”</li>
+          <li><b>MA.7-9.5.2</b> ”Härledda enheter, till exempel km/h och kr/kg.”</li>
+          <li><b>MA.7-9.5.1</b> ”Proportionalitet och hur det används för att uttrycka skala, likformighet och förändring.”</li>
+        </ul>
+        <p><b>Vad appen tränar:</b> procent och samband som i åk 8: andel, del och helhet (vilken av de tre är okänd?), procent som decimaltal och bråk och skillnaden mellan procent och procentenheter, förändringsfaktor framåt och baklänges, jämförpris i kr/kg, kr/l och kr/st, och hastighet med s = v · t, minuter som delar av en timme och km/h ↔ m/s. Varje station klättrar från Nivå 1 (åk 7) via Nivå 2 (åk 8) och Nivå 3 (åk 9) till Kluring; Blandad utmaning börjar på Nivå 2.</p>
+        <p><b>Hur den fungerar:</b> varje station börjar med en levande modell – en stapel med triangel, hundra rutor, staplar före och efter, en hylla med förpackningar och en buss på en väg – och en fråga där eleven gissar först, följd av ett genomräknat exempel. Sedan kommer sex uppgifter med nya tal varje gång. Rätt på första försöket ger en nivå upp, två missar en nivå ned. Ledtrådar finns i tre steg, och ett fel svar får en förklaring av just det misstaget: att dela åt fel håll, 1,2 i stället för 0,8, att lägga ihop procent efter varandra eller att skriva 1 h 30 min som 1,3 h. Missade uppgifter kommer tillbaka som repetition. Allt står i text, så appen fungerar med ljudet av. I klassrummet: visa en modell på projektorn och låt klassen gissa innan ni testar.</p>
+        <p><b>Källor:</b> jämförpris – prisinformationslagen (2004:347) och Konsumentverket; moms 25 % på de flesta varor – Skatteverket. Priserna i uppgifterna är påhittade exempel, ungefär som i en svensk matbutik.</p>
+        <p><b>Bilder och ljud:</b> allt är ritat i appen och ljuden görs i webbläsaren. Inga röster, bilder eller typsnitt utifrån.</p>
+        <p>Inga konton, ingen reklam, inga uppgifter om barn.</p>
+        <p class="fine" id="version-adult"></p>
+      </details>
+      <p class="version" id="version"></p>
+    </section>
+
+    <!-- The stations: app.js builds the inside of each (level, progress, the task and the model) -->
+    <section class="screen st" id="andel" hidden data-title="Andel, del och helhet"></section>
+    <section class="screen st" id="former" hidden data-title="Procent i vardagen"></section>
+    <section class="screen st" id="faktor" hidden data-title="Förändringsfaktor"></section>
+    <section class="screen st" id="jamfor" hidden data-title="Jämförpriset"></section>
+    <section class="screen st" id="fart" hidden data-title="Hastighet"></section>
+    <section class="screen st nomodel" id="quiz" hidden data-title="Blandad utmaning"></section>
+  </main>
+  <script src="core.js"></script>
+  <script src="tasks.js"></script>
+  <script src="models.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
