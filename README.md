@@ -1,11 +1,37 @@
 # Jämförpriset
 
-Procent och samband för åk 8 (matematik, passar åk 7–9): andel, del och helhet, procent som decimaltal och bråk,
-förändringsfaktor, jämförpris och hastighet – räknat som i vardagen. Ren HTML, CSS och JavaScript utan byggsteg,
-byggd på Skolappars startmall "stationer" (`core.js` är motorn, oförändrad). `tasks.js` har uppgifterna,
-`models.js` de levande modellerna och `app.js` själva omgången.
+Procent i vardagen för åk 8: jämförpris, förändringsfaktor, andel och hastighet. Levande modeller och uppgifter som klättrar i nivå.
+
+![Jämförpriset](https://www.skolappar.org/images/0fdaa0d764dc494286273eccbf8687f6.png)
+
+**Spela:** https://jamforpriset.skolappar.org · **På Skolappar:** [skolappar.org/app/jamforpriset](https://www.skolappar.org/app/jamforpriset) · öppen källkod (MIT)
+
+## Om appen
+
+Vilken förpackning är billigast per kilo, vad kostade jackan före rean, och hur långt hinner bussen på 45 minuter? Fem stationer tränar andel, del och helhet, procent som decimaltal och bråk, förändringsfaktor framåt och baklänges, jämförpris i kr/kg, kr/l och kr/st och hastighet med km/h och m/s. Varje station börjar med en levande modell – en stapel med triangel, hundra rutor, staplar före och efter, en hylla med förpackningar och en buss på en väg – och en fråga där du gissar först. Sedan klättrar uppgifterna från åk 7-nivå till kluringar, med ledtrådar i tre steg och förklaringar av just ditt misstag. Blandad utmaning samlar allt. Lgr22 matematik 7–9: MA.7-9.5.1, 5.2 och 5.3. Inga konton, ingen reklam.
+
+## Läroplanen
+
+Jämförpriset följer Lgr22 och tränar det här centrala innehållet:
+
+- **Matematik, åk 7–9 – Samband och förändring:** Proportionalitet och hur det används för att uttrycka skala, likformighet och förändring. (MA.7-9.5.1)
+- **Matematik, åk 7–9 – Samband och förändring:** Härledda enheter, till exempel km/h och kr/kg. (MA.7-9.5.2)
+- **Matematik, åk 7–9 – Samband och förändring:** Procent och förändringsfaktor för att uttrycka förändring samt beräkningar med procent i vardagliga situationer och inom olika ämnesområden. (MA.7-9.5.3)
+
+## Om Skolappar
+
+Jämförpriset är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Jämförpriset körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
 
 ## Upplägg
+
 Varje station börjar med en **modell att utforska** och en fråga där eleven **gissar först**, följd av ett
 genomräknat exempel. Sedan kommer sex uppgifter som klättrar från **Nivå 1 (åk 7)** via Nivå 2 (åk 8) och Nivå 3
 (åk 9) till **Kluring**. Rätt på första försöket ger en nivå upp, två missar en nivå ned. Ledtrådar finns i tre
@@ -17,6 +43,7 @@ svaren alltid är exakta och förklaringarna stämmer. Generatorerna är testade
 hundratusentals dragningar.
 
 ## Stationer
+
 1. **Andel, del och helhet** – en stapel (helheten = 100 %) och triangeln del = andel · helhet: tryck på det som
    är okänt. Uppgifter om elever, månadspeng, filmer, godis och matcher; två steg ("av resten") och en kluring
    där andelen ändras när någon tillkommer.
@@ -32,19 +59,23 @@ hundratusentals dragningar.
    delar av en timme (45 min = 0,75 h, inte 0,45 h), km/h ↔ m/s, medelhastighet, möten och upphinnande.
 6. **Blandad utmaning** – åtta uppgifter från alla stationer, från Nivå 2.
 
-## Lgr22 (matematik 7–9)
-- **MA.7-9.5.3** Procent och förändringsfaktor för att uttrycka förändring samt beräkningar med procent i
-  vardagliga situationer och inom olika ämnesområden.
-- **MA.7-9.5.2** Härledda enheter, till exempel km/h och kr/kg.
-- **MA.7-9.5.1** Proportionalitet och hur det används för att uttrycka skala, likformighet och förändring.
-
-Samma id:n står i `curriculum.json` och i rutan "För dig som är vuxen" på startskärmen.
-
 ## Fakta och källor
+
 Jämförpris: prisinformationslagen (2004:347) och Konsumentverket. Moms 25 % på de flesta varor: Skatteverket.
 Priserna i uppgifterna är påhittade exempel, ungefär som i en svensk matbutik.
 
 ## Integritet
+
 Inget konto, ingen reklam. Stjärnor, nivåer och ljudval sparas bara i `localStorage` (nycklar som börjar med
 `jamforpriset:`). Den enda externa filen är Skolappars `kotten.js` (anonyma räkningar av omgångar). Ingen
 talsyntes; ljuden görs i webbläsaren.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
